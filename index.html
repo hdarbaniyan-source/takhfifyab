@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تخفیف‌یاب | تخفیف‌های منتخب دیجی‌کالا</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--ink:#14231d;--muted:#56685f;--brand:#0b6b50;--tag:#ffd23f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1a16;--card:#18261f;--ink:#e9f2ed;--muted:#a3b5ac;--brand:#4fc3a0}}
+*{box-sizing:border-box;margin:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+main{max-width:720px;margin:auto;padding:24px 16px}
+h1{font-size:2rem;font-weight:900;line-height:1.4}
+p,small{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+button{font:inherit;border:1px solid var(--brand);background:none;color:var(--ink);border-radius:20px;padding:4px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--brand);color:var(--bg)}
+article{display:flex;gap:14px;background:var(--card);border-radius:12px;padding:14px;margin-bottom:12px}
+.off{flex:none;width:64px;height:64px;display:grid;place-items:center;background:var(--tag);color:#14231d;font-weight:900;font-size:1.2rem;border-radius:50% 8px 50% 50%}
+h2{font-size:1.05rem}
+a{color:var(--brand);font-weight:700}
+footer{margin-top:24px;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>تخفیف‌یاب | تخفیف‌های منتخب دیجی‌کالا</h1>
+<p>آخرین بررسی: <span id="date"></span></p>
+<nav id="filters"></nav>
+<section id="list"></section>
+<footer><p>لینک‌های این صفحه همکاری در فروش هستند و از خرید شما ممکن است پورسانت بگیریم. قیمت نهایی را در دیجی‌کالا ببینید.</p></footer>
+</main>
+<script>
+// فقط این بخش را ویرایش کنید
+const lastCheck = "تاریخ را اینجا بنویسید";
+const deals = [
+ {name:"نمونه: هدفون بی‌سیم", cat:"دیجیتال", off:20, price:"قیمت را بنویسید", link:"https://www.digikala.com/"},
+ {name:"نمونه: قهوه‌ساز", cat:"آشپزخانه", off:15, price:"قیمت را بنویسید", link:"https://www.digikala.com/"},
+ {name:"نمونه: کیف روزمره", cat:"پوشاک", off:30, price:"قیمت را بنویسید", link:"https://www.digikala.com/"}
+];
+
+document.getElementById("date").textContent = lastCheck;
+const list = document.getElementById("list"), nav = document.getElementById("filters");
+function show(cat){
+  list.innerHTML = deals.filter(d => cat === "همه" || d.cat === cat).map(d =>
+    `<article><div class="off">${d.off.toLocaleString("fa-IR")}٪</div><div><h2>${d.name}</h2><small>${d.price}</small><br><a href="${d.link}" target="_blank" rel="sponsored noopener">دیدن در دیجی‌کالا</a></div></article>`).join("");
+  [...nav.children].forEach(b => b.setAttribute("aria-pressed", b.textContent === cat));
+}
+["همه", ...new Set(deals.map(d => d.cat))].forEach(c => {
+  const b = document.createElement("button");
+  b.textContent = c; b.onclick = () => show(c); nav.appendChild(b);
+});
+show("همه");
+</script>
+</body>
+</html>
